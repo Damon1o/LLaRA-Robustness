@@ -8,31 +8,49 @@ noisy, cluttered, or the camera is bumped?
 This is an independent student project. It runs the authors' released model, without any training, in the
 VIMA-Bench **simulator** (no real robot), on one 8 GB gaming GPU.
 
-| Sharp image: picks the rainbow "A", success | Strong blur, same scene: picks the wrong letter, failure |
+**Short answer: moving the camera hurts it far more than making the picture look worse.** Shifting the image by
+just 4 pixels right and 2 down (of 256 x 128) cut success from 89% to 65%. Dimming it to 30% brightness made no measurable difference.
+
+| Normal camera: success | Picture shifted 8 px right, 4 px down, same scene: failure |
 |---|---|
-| ![clean](examples/clean__visual_manipulation__200001/annotated.png) | ![blur](examples/blur-s3__visual_manipulation__200001/annotated.png) |
+| ![clean](examples/clean__pick_in_order_then_restore__200000/annotated.png) | ![shift](examples/shift-s2__pick_in_order_then_restore__200000/annotated.png) |
 
-Red circle = where the model says to pick; cyan cross = where it says to place.
+Red circle = where the model says to pick; cyan cross = where it says to place. The picture moved right, but the
+model gave exactly the same left-right positions for its first move (0.734 and 0.488) both times.
 
-## Results so far (in progress)
+## Results
 
 65 episodes per condition (13 tasks x 5 scenes), VIMA-Bench level L1, prompt mode `hso`, model in 4-bit.
+Bold = clearly below clean (exact McNemar test on matched scenes, p < 0.001).
 
 | Perturbation | Mild | Medium | Strong |
 |---|---|---|---|
-| none (clean) | **58/65 (89%)** | | |
+| none (clean) | 58/65 (89%) | | |
+| shift | **42/65 (65%)** | **31/65 (48%)** | **29/65 (45%)** |
+| rotate | 51/65 (78%) | **38/65 (58%)** | **36/65 (55%)** |
+| blur | 59/65 (91%) | 59/65 (91%) | 52/65 (80%) |
+| noise | 60/65 (92%) | 56/65 (86%) | 52/65 (80%) |
 | brightness | 58/65 (89%) | 57/65 (88%) | 58/65 (89%) |
 | contrast | 56/65 (86%) | 58/65 (89%) | 60/65 (92%) |
-| blur | 59/65 (91%) | 59/65 (91%) | 52/65 (80%) |
-| noise | 60/65 (92%) | running | running |
-| distractors, shift, rotate | running | running | running |
+| distractors | 58/65 (89%) | 59/65 (91%) | 59/65 (91%) |
+
+![success rate vs severity](results/analysis/robustness.png)
 
 - **Baseline check:** the authors' released results solve 59/65 of these same episodes, so 4-bit loading shows
   no clear loss here.
-- **Read with care:** with 65 episodes, the 95% interval around 89% is about 79% to 95%. Differences of a few
-  episodes are noise. The strong-blur drop is the largest so far, but isn't conclusive yet.
+- **Shift and rotate:** strong shift lost 29 scenes that clean solved and gained none. Mild rotation (lost 10,
+  gained 3) isn't conclusive.
+- **Strong blur and strong noise** both fell to 52/65 (lost 8, gained 2 each). That's suggestive, not conclusive.
+- **Brightness, contrast and distractors** show no clear effect at these strengths.
+- With 65 episodes, the 95% interval around 89% is about 79% to 95%, so gaps of a few episodes are noise.
 
-![success rate vs severity](results/analysis/robustness.png)
+**A possible reason.** The model's answers don't fully follow the picture when it moves. Under medium shift, its
+first pick was typically 6.5 px from where the clean run picked, but 10.5 px from where that spot had moved to. It
+may have partly learned where things usually are in the training camera's view. This is a hypothesis: the failures
+haven't been labeled by hand yet. Per-condition numbers are in
+[`results/analysis/paired.csv`](results/analysis/paired.csv).
+
+**Still to do:** the same sweep in `hsd` mode, failure labeling, and more episodes for blur and noise.
 
 ## What the data looks like
 
@@ -67,7 +85,8 @@ model read and wrote in every finished episode. The model comes from
 
 - Simulation only, one model, one benchmark level so far, five scenes per task.
 - 4-bit weights, while the paper used fp16.
-- Strong shifts and rotations can push an object partly out of view, which no model could fully handle.
+- Shift and rotate leave black borders, so the picture differs from training in more than position. Strong ones
+  can also push an object partly out of view.
 - Distractors are flat colored shapes, not realistic objects.
 
 ## Run it
@@ -83,6 +102,7 @@ M=../checkpoints/llava-1.5-7b-llara-D-inBC-Aux-B-VIMA-80k
 python run_sweep.py --model-path $M --only clean        # baseline, about 12 min on an RTX 5060
 python run_sweep.py --model-path $M                     # all 22 conditions, restartable
 python ~/LLaRA-Robustness/analyze.py --results ../results --out analysis
+python ~/LLaRA-Robustness/compare_to_clean.py --results ../results --out analysis/paired.csv
 ```
 
 The model peaks at about 7.9 GB of GPU memory in total, so close other GPU apps. Tests that need no GPU:
@@ -93,6 +113,7 @@ The model peaks at about 7.9 GB of GPU memory in total, so close other GPU apps.
 | `perturb.py` | The perturbations and the wrapper around LLaRA's query function |
 | `eval_robust.py`, `run_sweep.py` | Run one condition, or all of them |
 | `analyze.py` | Table and plots with 95% Wilson intervals |
+| `compare_to_clean.py` | Scene-by-scene comparison with the clean run, with exact tests |
 | `make_examples.py` | Rebuilds the images behind saved episodes |
 | `pipeline_check.py` | The "perfect model" check |
 

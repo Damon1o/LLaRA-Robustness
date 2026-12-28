@@ -6,6 +6,8 @@ Real episodes from this study. The images were rebuilt from each scene's seed wi
 |---|---|
 | `clean__visual_manipulation__200001` | Sharp image, one step, success |
 | `blur-s3__visual_manipulation__200001` | Same scene with strong blur: the model picks the wrong letter |
+| `clean__pick_in_order_then_restore__200000` | Normal camera, three steps, success |
+| `shift-s2__pick_in_order_then_restore__200000` | Same scene, picture shifted 8 px right and 4 px down: failure. The answer's x values don't move with the picture |
 | `clean__rearrange__200000` | A three-step task whose reference picture shows the goal layout |
 
 In each folder:

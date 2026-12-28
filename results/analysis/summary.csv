@@ -8,5 +8,16 @@ hso-4bit,brightness,3,L1,58,65,0.892,0.794,0.947
 hso-4bit,contrast,1,L1,56,65,0.862,0.757,0.925
 hso-4bit,contrast,2,L1,58,65,0.892,0.794,0.947
 hso-4bit,contrast,3,L1,60,65,0.923,0.832,0.967
+hso-4bit,distractors,1,L1,58,65,0.892,0.794,0.947
+hso-4bit,distractors,2,L1,59,65,0.908,0.813,0.957
+hso-4bit,distractors,3,L1,59,65,0.908,0.813,0.957
 hso-4bit,noise,1,L1,60,65,0.923,0.832,0.967
+hso-4bit,noise,2,L1,56,65,0.862,0.757,0.925
+hso-4bit,noise,3,L1,52,65,0.800,0.687,0.879
 hso-4bit,none,0,L1,58,65,0.892,0.794,0.947
+hso-4bit,rotate,1,L1,51,65,0.785,0.670,0.867
+hso-4bit,rotate,2,L1,38,65,0.585,0.463,0.696
+hso-4bit,rotate,3,L1,36,65,0.554,0.433,0.668
+hso-4bit,shift,1,L1,42,65,0.646,0.525,0.751
+hso-4bit,shift,2,L1,31,65,0.477,0.360,0.596
+hso-4bit,shift,3,L1,29,65,0.446,0.332,0.567

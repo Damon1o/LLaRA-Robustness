@@ -1,0 +1,21 @@
+{
+  "condition": "clean",
+  "prompt_mode": "hso",
+  "perturbation": "none",
+  "severity": 0,
+  "task": "pick_in_order_then_restore",
+  "seed": 200000,
+  "instruction_template": "Put {dragged_obj} into {base_obj_1} then {base_obj_2}. Finally restore it into its original container.",
+  "model_input": [
+    "<image0>\n<task>Put <p>yellow paisley letter M</p> at <b>(0.500, 0.594), {0.086, 0.172}</b> into <p>red and purple stripe bowl</p> at <b>(0.457, 0.531), {0.195, 0.328}</b> then <p>purple bowl</p> at <b>(0.457, 0.531), {0.195, 0.328}</b>. Finally restore it into its original container.</task>\nDescribe what actions are needed on this scene to complete the task.\nEvery action you take must include two locations in the format of <b>(x, y)</b> and one clockwise rotation angle in the format of <r>[r]</r>. The first location is the image coordinate where you use a suction cup to pick up the object, and the second location is where you place the object.The image coordinate ranges from 0 to 1. The rotation angle indicates how many degrees you rotate the object clockwise, and it ranges from -359 to 359.",
+    "<image0>\n<task>Put <p>yellow paisley letter M</p> at <b>(0.500, 0.594), {0.086, 0.172}</b> into <p>red and purple stripe bowl</p> at <b>(0.457, 0.531), {0.195, 0.328}</b> then <p>purple bowl</p> at <b>(0.457, 0.531), {0.195, 0.328}</b>. Finally restore it into its original container.</task>\nCan you describe what needs to be done on this scene to complete the task?\nEvery action you take must include two locations in the format of <b>(x, y)</b> and one clockwise rotation angle in the format of <r>[r]</r>. The first location is the image coordinate where you use a suction cup to pick up the object, and the second location is where you place the object.The image coordinate ranges from 0 to 1. The rotation angle indicates how many degrees you rotate the object clockwise, and it ranges from -359 to 359.\nYou have finished: Step 1: Pick up the object at <b>(0.730, 0.781)</b>, rotate <r>[0]</r> degrees, and drop it at <b>(0.484, 0.438)</b>.",
+    "<image0>\n<task>Put <p>yellow paisley letter M</p> at <b>(0.500, 0.594), {0.086, 0.172}</b> into <p>red and purple stripe bowl</p> at <b>(0.457, 0.531), {0.195, 0.328}</b> then <p>purple bowl</p> at <b>(0.457, 0.531), {0.195, 0.328}</b>. Finally restore it into its original container.</task>\nList the actions needed to perform the task given below.\nEvery action you take must include two locations in the format of <b>(x, y)</b> and one clockwise rotation angle in the format of <r>[r]</r>. The first location is the image coordinate where you use a suction cup to pick up the object, and the second location is where you place the object.The image coordinate ranges from 0 to 1. The rotation angle indicates how many degrees you rotate the object clockwise, and it ranges from -359 to 359.\nYou have finished: Step 1: Pick up the object at <b>(0.730, 0.781)</b>, rotate <r>[0]</r> degrees, and drop it at <b>(0.484, 0.438)</b>.\nStep 2: Pick up the object at <b>(0.480, 0.438)</b>, rotate <r>[0]</r> degrees, and drop it at <b>(0.234, 0.781)</b>."
+  ],
+  "model_output": [
+    "Step 1: Pick up the <p>yellow paisley letter M</p> at <b>(0.734,  0.789)</b>, rotate <r>[0]</r> degrees, and drop it at <b>(0.488, 0.438)</b>.\nStep 2: Pick up the <p>yellow paisley letter M</p> at <b>(0.465,  0.438)</b>, rotate <r>[1]</r> degrees, and drop it at <b>(0.223, 0.781)</b>.\nStep 3: Pick up the <p>yellow paisley letter M</p> at <b>(0.238,  0.719)</b>, rotate <r>[0]</r> degrees, and drop it at <b>(0.730, 0.719)</b>.",
+    "Step 2: Pick up the <p>yellow paisley letter M</p> at <b>(0.484,  0.445)</b>, rotate <r>[1]</r> degrees, and drop it at <b>(0.238, 0.789)</b>.\nStep 3: Pick up the <p>yellow paisley letter M</p> at <b>(0.227,  0.750)</b>, rotate <r>[0]</r> degrees, and drop it at <b>(0.715, 0.750)</b>.",
+    "Step 3: Pick up the <p>yellow paisley letter M</p> at <b>(0.262,  0.797)</b>, rotate <r>[0]</r> degrees, and drop it at <b>(0.750, 0.797)</b>."
+  ],
+  "steps_used": 3,
+  "success": true
+}
