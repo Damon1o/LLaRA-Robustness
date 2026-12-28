@@ -1,0 +1,174 @@
+episode,auto,step,gap_cm,first_pick_right_cm,named_found
+clean/follow_order/200000,Other,2,,,True
+clean/follow_order/200001,Other,2,,,True
+clean/follow_order/200002,Other,2,,,True
+clean/follow_order/200003,Other,2,,,True
+clean/follow_order/200004,Other,2,,,True
+clean/manipulate_old_neighbor/200000,Other,2,,,True
+clean/manipulate_old_neighbor/200001,Other,2,,,True
+clean/manipulate_old_neighbor/200002,Other,2,,,True
+clean/manipulate_old_neighbor/200003,Other,2,,,True
+clean/manipulate_old_neighbor/200004,Other,2,,,True
+clean/novel_adj/200000,Other,1,,,True
+clean/novel_adj/200002,Other,1,,,True
+clean/novel_adj/200004,Other,1,,,True
+clean/novel_noun/200000,Other,1,,,True
+clean/pick_in_order_then_restore/200000,Other,3,,,True
+clean/pick_in_order_then_restore/200001,Other,3,,,True
+clean/pick_in_order_then_restore/200002,Other,3,,,True
+clean/pick_in_order_then_restore/200003,Other,3,,,True
+clean/pick_in_order_then_restore/200004,Other,3,,,True
+clean/rearrange/200000,Other,3,,,True
+clean/rearrange/200002,Other,2,,,True
+clean/rearrange/200003,Other,3,,,True
+clean/rearrange/200004,Other,3,,,True
+clean/rearrange_then_restore/200001,Other,2,,,True
+clean/rearrange_then_restore/200002,Other,4,,,True
+clean/rearrange_then_restore/200003,Other,6,,,True
+clean/rearrange_then_restore/200004,Other,6,,,True
+clean/rotate/200001,Other,1,,,True
+clean/rotate/200003,Other,1,,,True
+clean/rotate/200004,Other,1,,,True
+clean/same_shape/200000,Other,2,,,True
+clean/same_shape/200001,Other,2,,,True
+clean/same_shape/200003,Other,2,,,True
+clean/same_shape/200004,Other,2,,,True
+clean/scene_understanding/200001,Other,1,,,True
+clean/scene_understanding/200003,Other,1,,,True
+clean/sweep_without_exceeding/200001,Other,1,,,True
+clean/sweep_without_exceeding/200002,Other,2,,,True
+clean/sweep_without_exceeding/200003,Other,2,,,True
+clean/twist/200004,Missed the pick,1,,,True
+clean/visual_manipulation/200000,Other,1,,,True
+rotate-s1/manipulate_old_neighbor/200000,Missed the pick,2,1.6,0.6,True
+rotate-s1/manipulate_old_neighbor/200001,Missed the pick,1,0.6,4.7,True
+rotate-s1/manipulate_old_neighbor/200002,Missed the pick,2,0.6,3.3,True
+rotate-s1/pick_in_order_then_restore/200000,Wrong place,2,1.9,1.3,True
+rotate-s1/pick_in_order_then_restore/200002,Wrong place,1,0.3,-0.4,True
+rotate-s1/pick_in_order_then_restore/200003,Wrong place,1,0.3,-0.8,True
+rotate-s1/rearrange/200000,Wrong place,1,1.0,1.0,True
+rotate-s1/rearrange/200003,Missed the pick,1,2.0,-3.9,True
+rotate-s1/rearrange_then_restore/200003,Missed the pick,1,2.0,-3.9,True
+rotate-s1/rotate/200004,Missed the pick,3,0.4,1.6,True
+rotate-s2/follow_order/200000,Missed the pick,1,1.8,-4.6,True
+rotate-s2/follow_order/200003,Missed the pick,1,1.2,-0.1,True
+rotate-s2/follow_order/200004,Wrong place,1,0.4,4.2,True
+rotate-s2/manipulate_old_neighbor/200000,Wrong object,2,,1.3,False
+rotate-s2/manipulate_old_neighbor/200001,Wrong object,1,5.5,3.5,True
+rotate-s2/manipulate_old_neighbor/200002,Wrong object,2,1.9,3.2,True
+rotate-s2/manipulate_old_neighbor/200003,Missed the pick,1,1.8,3.1,True
+rotate-s2/manipulate_old_neighbor/200004,Missed the pick,1,2.9,2.7,True
+rotate-s2/pick_in_order_then_restore/200000,Wrong place,1,7.6,1.5,True
+rotate-s2/pick_in_order_then_restore/200001,Wrong place,1,0.7,0.6,True
+rotate-s2/pick_in_order_then_restore/200002,Wrong place,1,1.3,-0.7,True
+rotate-s2/pick_in_order_then_restore/200003,Wrong place,1,2.4,0.0,True
+rotate-s2/pick_in_order_then_restore/200004,Wrong place,1,1.1,5.6,True
+rotate-s2/rearrange/200003,Missed the pick,1,2.3,2.1,True
+rotate-s2/rearrange/200004,Missed the pick,1,0.3,-2.8,True
+rotate-s2/rearrange_then_restore/200003,Missed the pick,1,2.3,2.1,True
+rotate-s2/rearrange_then_restore/200004,Missed the pick,1,0.3,-2.8,True
+rotate-s2/same_shape/200000,Missed the pick,1,1.6,6.9,True
+rotate-s2/same_shape/200001,Missed the pick,1,0.1,-2.2,True
+rotate-s2/scene_understanding/200003,Wrong place,1,0.2,0.4,True
+rotate-s2/sweep_without_exceeding/200001,Missed the pick,1,1.6,-3.1,True
+rotate-s2/sweep_without_exceeding/200002,Missed the pick,1,2.4,-3.9,True
+rotate-s2/twist/200004,Other,8,0.2,-9.2,True
+rotate-s3/follow_order/200000,Wrong place,1,0.3,-5.1,True
+rotate-s3/follow_order/200002,Wrong place,1,0.1,-0.6,True
+rotate-s3/follow_order/200003,Wrong place,2,2.4,0.2,True
+rotate-s3/follow_order/200004,Wrong place,1,0.2,-1.0,True
+rotate-s3/manipulate_old_neighbor/200000,Wrong place,1,0.0,1.7,True
+rotate-s3/manipulate_old_neighbor/200001,Wrong place,2,2.7,6.5,True
+rotate-s3/manipulate_old_neighbor/200002,Wrong place,1,2.2,3.9,True
+rotate-s3/manipulate_old_neighbor/200003,Wrong place,1,0.1,2.5,True
+rotate-s3/manipulate_old_neighbor/200004,Wrong place,1,2.1,1.9,True
+rotate-s3/pick_in_order_then_restore/200000,Wrong place,1,4.9,2.0,True
+rotate-s3/pick_in_order_then_restore/200001,Wrong place,1,2.0,6.2,True
+rotate-s3/pick_in_order_then_restore/200002,Wrong place,1,0.2,-7.9,True
+rotate-s3/pick_in_order_then_restore/200003,Wrong place,1,7.8,-0.1,True
+rotate-s3/pick_in_order_then_restore/200004,Missed the pick,1,2.7,6.9,True
+rotate-s3/rearrange/200003,Missed the pick,1,11.1,2.1,True
+rotate-s3/rearrange/200004,Missed the pick,1,0.7,-6.0,True
+rotate-s3/rearrange_then_restore/200002,Wrong place,1,0.1,-1.4,True
+rotate-s3/rearrange_then_restore/200003,Missed the pick,1,11.1,2.1,True
+rotate-s3/rearrange_then_restore/200004,Missed the pick,1,0.7,-6.1,True
+rotate-s3/rotate/200003,Missed the pick,1,3.7,3.8,True
+rotate-s3/same_shape/200004,Wrong place,1,0.1,-2.2,True
+rotate-s3/scene_understanding/200003,Wrong place,1,0.1,1.4,True
+rotate-s3/twist/200004,Wrong place,1,0.2,-43.8,True
+rotate-s3/visual_manipulation/200000,Wrong place,1,0.9,2.7,True
+shift-s1/follow_order/200000,Missed the pick,1,1.1,-6.8,True
+shift-s1/follow_order/200002,Missed the pick,1,2.4,-3.6,True
+shift-s1/follow_order/200003,Missed the pick,1,2.6,-3.6,True
+shift-s1/manipulate_old_neighbor/200003,Missed the pick,2,1.2,-1.6,True
+shift-s1/manipulate_old_neighbor/200004,Missed the pick,1,2.7,-3.2,True
+shift-s1/novel_adj/200002,Wrong place,1,0.9,-40.6,True
+shift-s1/novel_noun/200000,Missed the pick,1,2.9,-3.7,True
+shift-s1/pick_in_order_then_restore/200000,Wrong place,1,2.1,-4.0,True
+shift-s1/pick_in_order_then_restore/200002,Wrong place,1,1.5,-8.8,True
+shift-s1/rearrange/200000,Missed the pick,1,1.0,-1.6,True
+shift-s1/rearrange/200004,Missed the pick,2,1.7,-1.6,True
+shift-s1/rearrange_then_restore/200001,Missed the pick,1,0.6,-0.8,True
+shift-s1/rearrange_then_restore/200003,Missed the pick,3,1.1,-1.6,True
+shift-s1/rearrange_then_restore/200004,Missed the pick,2,1.7,-1.6,True
+shift-s1/scene_understanding/200001,Missed the pick,1,1.9,-4.5,True
+shift-s1/sweep_without_exceeding/200001,Missed the pick,1,1.9,-3.3,True
+shift-s1/sweep_without_exceeding/200002,Wrong place,1,0.4,-3.7,True
+shift-s1/twist/200004,Wrong place,1,1.2,-10.4,True
+shift-s2/follow_order/200001,Missed the pick,2,1.8,-5.1,True
+shift-s2/follow_order/200002,Missed the pick,1,1.7,-5.1,True
+shift-s2/follow_order/200003,Missed the pick,1,2.1,-4.7,True
+shift-s2/manipulate_old_neighbor/200000,Missed the pick,1,3.3,-3.2,True
+shift-s2/manipulate_old_neighbor/200001,Missed the pick,1,4.4,-3.6,True
+shift-s2/manipulate_old_neighbor/200004,Missed the pick,1,3.8,-4.7,True
+shift-s2/novel_adj/200000,Wrong place,1,1.4,-7.5,True
+shift-s2/novel_adj/200004,Missed the pick,1,1.0,-3.2,True
+shift-s2/pick_in_order_then_restore/200000,Wrong place,1,3.7,-3.2,True
+shift-s2/pick_in_order_then_restore/200001,Missed the pick,2,3.0,-4.4,True
+shift-s2/pick_in_order_then_restore/200002,Wrong place,1,1.2,-3.6,True
+shift-s2/pick_in_order_then_restore/200003,Wrong place,2,0.9,-4.0,True
+shift-s2/pick_in_order_then_restore/200004,Wrong place,1,1.7,-0.4,True
+shift-s2/rearrange/200000,Missed the pick,1,3.4,-3.2,True
+shift-s2/rearrange/200002,Missed the pick,1,0.9,-3.6,True
+shift-s2/rearrange/200003,Missed the pick,1,0.2,-2.0,True
+shift-s2/rearrange/200004,Missed the pick,3,2.1,-2.8,True
+shift-s2/rearrange_then_restore/200001,Missed the pick,1,2.5,-3.2,True
+shift-s2/rearrange_then_restore/200002,Missed the pick,1,0.9,-3.6,True
+shift-s2/rearrange_then_restore/200003,Missed the pick,1,0.2,-2.0,True
+shift-s2/rearrange_then_restore/200004,Wrong place,2,0.2,-2.8,True
+shift-s2/rotate/200004,Wrong place,1,0.9,2.0,True
+shift-s2/same_shape/200000,Missed the pick,1,2.1,-3.2,True
+shift-s2/same_shape/200003,Missed the pick,1,2.8,-6.7,True
+shift-s2/scene_understanding/200001,Missed the pick,1,0.7,-3.2,True
+shift-s2/sweep_without_exceeding/200001,Wrong place,1,2.7,-4.0,True
+shift-s2/sweep_without_exceeding/200002,Missed the pick,1,1.7,-5.2,True
+shift-s2/twist/200004,Missed the pick,1,1.4,-11.9,True
+shift-s3/follow_order/200000,Missed the pick,1,6.8,-11.6,True
+shift-s3/follow_order/200001,Missed the pick,2,1.6,-5.5,True
+shift-s3/follow_order/200002,Missed the pick,1,2.9,-5.5,True
+shift-s3/follow_order/200003,Missed the pick,1,3.8,-6.4,True
+shift-s3/follow_order/200004,Missed the pick,1,6.9,-2.3,True
+shift-s3/manipulate_old_neighbor/200000,Missed the pick,1,3.8,-3.7,True
+shift-s3/manipulate_old_neighbor/200001,Missed the pick,1,6.1,-6.4,True
+shift-s3/manipulate_old_neighbor/200002,Wrong place,1,1.9,-0.3,True
+shift-s3/manipulate_old_neighbor/200003,Missed the pick,1,4.3,-6.4,True
+shift-s3/manipulate_old_neighbor/200004,Missed the pick,1,4.9,-6.4,True
+shift-s3/novel_noun/200000,Wrong place,1,0.2,-17.2,True
+shift-s3/pick_in_order_then_restore/200000,Wrong place,1,7.4,-8.8,True
+shift-s3/pick_in_order_then_restore/200001,Wrong place,1,6.7,-6.3,True
+shift-s3/pick_in_order_then_restore/200002,Missed the pick,1,4.6,-6.7,True
+shift-s3/pick_in_order_then_restore/200003,Wrong place,1,2.8,-8.3,True
+shift-s3/pick_in_order_then_restore/200004,Missed the pick,1,5.0,-5.9,True
+shift-s3/rearrange/200000,Missed the pick,1,4.2,-4.3,True
+shift-s3/rearrange/200004,Missed the pick,1,0.2,-3.9,True
+shift-s3/rearrange_then_restore/200002,Missed the pick,4,3.5,-2.0,True
+shift-s3/rearrange_then_restore/200003,Missed the pick,1,0.2,-2.0,True
+shift-s3/rearrange_then_restore/200004,Missed the pick,2,3.5,-1.6,True
+shift-s3/rotate/200001,Missed the pick,1,1.4,-4.4,True
+shift-s3/rotate/200003,Wrong place,1,0.5,-1.6,True
+shift-s3/same_shape/200004,Wrong place,1,0.2,-4.8,True
+shift-s3/scene_understanding/200001,Wrong place,1,0.1,-1.5,True
+shift-s3/sweep_without_exceeding/200001,Missed the pick,1,5.4,-6.8,True
+shift-s3/sweep_without_exceeding/200002,Missed the pick,1,5.8,-8.1,True
+shift-s3/sweep_without_exceeding/200003,Wrong place,1,1.6,-9.1,True
+shift-s3/twist/200004,Wrong place,1,0.2,-5.6,True

@@ -20,6 +20,8 @@ import math
 import os
 from collections import defaultdict
 
+from perturb import CONTROLS
+
 LEVEL_SHORT = {
     "placement_generalization": "L1",
     "combinatorial_generalization": "L2",
@@ -99,8 +101,9 @@ def main():
     pooled = defaultdict(list)
     for (mode, perturb, sev, level), vals in data.items():
         pooled[(mode, perturb, sev)].extend(vals)
-    modes = sorted({k[0] for k in pooled})
-    perturbs = sorted({k[1] for k in pooled if k[1] != "none"})
+    modes = sorted({k[0] for k in pooled}, reverse=True)  # hso first
+    color = {m: f"C{i}" for i, m in enumerate(modes)}  # one fixed color per mode in every panel
+    perturbs = sorted({k[1] for k in pooled if k[1] != "none" and k[1] not in CONTROLS})  # controls: table only
     if not perturbs:
         print("Only the clean baseline so far; plots need perturbation results.")
         return
@@ -117,8 +120,8 @@ def main():
                     continue
                 p, l, h = wilson(sum(pooled[key]), len(pooled[key]))
                 xs.append(sev); ys.append(100 * p); lo.append(100 * (p - l)); hi.append(100 * (h - p))
-            if xs:
-                ax.errorbar(xs, ys, yerr=[lo, hi], marker="o", capsize=3, label=mode)
+            if len(xs) > 1:  # skip modes with only the clean run for this perturbation
+                ax.errorbar(xs, ys, yerr=[lo, hi], marker="o", capsize=3, label=mode, color=color[mode])
         ax.set_title(pert)
         ax.set_xticks(range(4))
         ax.set_xlabel("severity (0 = clean)")
@@ -128,9 +131,13 @@ def main():
         ax.set_ylabel("success rate (%)")
     for ax in list(axes.flat)[len(perturbs):]:
         ax.axis("off")
-    axes.flat[0].legend(title="prompt mode", fontsize=8)
     fig.suptitle("LLaRA success rate under visual perturbations")
     fig.tight_layout()
+    seen = {}
+    for ax in axes.flat:
+        for h, m in zip(*ax.get_legend_handles_labels()):
+            seen.setdefault(m, h)
+    fig.legend(seen.values(), seen.keys(), title="prompt mode", loc="lower right", bbox_to_anchor=(0.97, 0.12))
     fig.savefig(os.path.join(args.out, "robustness.png"), dpi=150)
 
     # Relative drop at the strongest severity available.
@@ -145,16 +152,16 @@ def main():
         for pert in perturbs:
             sevs = [s for s in (3, 2, 1) if (mode, pert, s) in pooled]
             if not sevs:
-                drops.append(0); continue
+                drops.append(float("nan")); continue  # not run: draw nothing
             v = pooled[(mode, pert, sevs[0])]
             drops.append(100 * (b - sum(v) / len(v)))
-        ax.bar([j + i * width for j in range(len(perturbs))], drops, width, label=mode)
+        ax.bar([j + i * width for j in range(len(perturbs))], drops, width, label=mode, color=color[mode])
     ax.set_xticks([j + width * (len(modes) - 1) / 2 for j in range(len(perturbs))])
     ax.set_xticklabels(perturbs, rotation=20)
     ax.set_ylabel("drop vs clean (percentage points)")
     ax.set_title("Success-rate drop at strongest severity")
     ax.axhline(0, color="k", lw=0.8)
-    ax.legend(title="prompt mode", fontsize=8)
+    ax.legend(title="prompt mode", fontsize=8, loc="upper left")
     fig.tight_layout()
     fig.savefig(os.path.join(args.out, "relative_drop.png"), dpi=150)
     print("Plots written to", args.out)

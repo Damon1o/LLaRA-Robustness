@@ -35,7 +35,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from perturb import IMG_H, IMG_W, LEVELS, Perturber, wrap_query  # noqa: E402
+from perturb import ALL_PERTURBATIONS, IMG_H, IMG_W, LEVELS, Perturber, wrap_query  # noqa: E402
 
 
 def stub_llava():
@@ -115,7 +115,7 @@ def main():
         return [pts], "stand-in prompt", " ".join(pts)
 
     os.makedirs(args.out, exist_ok=True)
-    conditions = [("none", 0)] + [(n, args.severity) for n in LEVELS]
+    conditions = [("none", 0)] + [(n, args.severity) for n in ALL_PERTURBATIONS]
     summary = {}
     for name, sev in conditions:
         current["name"], current["perturber"] = name, Perturber(name, sev)

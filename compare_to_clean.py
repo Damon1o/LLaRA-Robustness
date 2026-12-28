@@ -19,7 +19,7 @@ import re
 import statistics
 from math import comb, hypot
 
-from perturb import ALL_PERTURBATIONS, GEOMETRIC, IMG_H, IMG_W, Perturber
+from perturb import ALL_PERTURBATIONS, CONTROLS, GEOMETRIC, IMG_H, IMG_W, Perturber
 
 POINT = re.compile(r"\(\s*([-0-9.]+)\s*,\s*([-0-9.]+)\s*\)")
 
@@ -48,7 +48,7 @@ def main():
         return {k: v for k, v in json.load(open(path)).items() if k != "global"}
 
     clean, rows = load("clean"), []
-    for name in ALL_PERTURBATIONS:
+    for name in ALL_PERTURBATIONS + CONTROLS:
         for sev in (1, 2, 3):
             run = load(f"{name}-s{sev}")
             if run is None:

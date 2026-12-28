@@ -1,0 +1,13 @@
+diff --git a/eval/vima_utils.py b/eval/vima_utils.py
+index 249f39d..44d3712 100644
+--- a/eval/vima_utils.py
++++ b/eval/vima_utils.py
+@@ -169,7 +169,7 @@ def prepare_prompt(tokenizer, model, image_processor, prompt: str, mode: str,
+ 
+         # Add image tag if needed
+         if isinstance(obj_info, list):
+-            obj_desc = '<scene>' + re.sub('<.*?scene>', '', obj_desc) + '</scene>'
++            obj_desc = '<scene>' + re.sub('</?scene>', '', obj_desc) + '</scene>'
+         if obj_desc.endswith('.'):
+             obj_desc = obj_desc[:-1]
+         if 'v' in mode:

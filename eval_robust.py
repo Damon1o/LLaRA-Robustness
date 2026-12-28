@@ -20,7 +20,7 @@ import importlib.util
 import os
 import sys
 
-from perturb import ALL_PERTURBATIONS, LEVELS, Perturber, wrap_query
+from perturb import ALL_PERTURBATIONS, CONTROLS, LEVELS, Perturber, wrap_query
 
 LEVEL_NAMES = {
     "L1": "placement_generalization",
@@ -58,7 +58,7 @@ def build_parser():
     p.add_argument("--detector", default="")
     p.add_argument("--detector-thre", type=float, default=0.6)
     # New options
-    p.add_argument("--perturb", default="none", choices=["none"] + ALL_PERTURBATIONS)
+    p.add_argument("--perturb", default="none", choices=["none"] + ALL_PERTURBATIONS + CONTROLS)
     p.add_argument("--severity", type=int, default=0, choices=[0, 1, 2, 3])
     p.add_argument("--perturb-seed", type=int, default=0)
     # Memory / hardware options (LLaRA's own script always uses fp16 + flash-attention)

@@ -44,6 +44,8 @@ pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorc
 # LLaRA + its LLaVA fork, without the torch 2.1.2 pin
 [ -d LLaRA ] || git clone https://github.com/LostXine/LLaRA.git
 pip install --no-deps -e LLaRA/train-llava
+# Fix a line that drops the last object from every scene description in hsd mode (see README)
+grep -q "'</?scene>'" LLaRA/eval/vima_utils.py || git -C LLaRA apply "$PROJECT/llara_scene_fix.patch"
 pip install transformers==4.37.2 tokenizers==0.15.1 sentencepiece==0.1.99 shortuuid \
     accelerate==0.21.0 peft==0.10.0 bitsandbytes==0.51.0 einops==0.6.1 einops-exts==0.0.4 \
     timm==0.6.13 protobuf scipy matplotlib pytest
@@ -60,7 +62,7 @@ huggingface-cli download variante/llava-1.5-7b-llara-D-inBC-Aux-B-VIMA-80k \
     --local-dir LLaRA/checkpoints/llava-1.5-7b-llara-D-inBC-Aux-B-VIMA-80k
 
 # This project's scripts go next to LLaRA's eval script
-cp "$PROJECT"/{perturb.py,eval_robust.py,run_sweep.py} LLaRA/eval/
+cp "$PROJECT"/{perturb.py,eval_robust.py,run_sweep.py,run_logged.py} LLaRA/eval/
 
 # Checks
 python - <<'EOF'

@@ -37,9 +37,16 @@ LEVELS = {
     "shift":      [0, 4, 8, 16],          # translate image right/down, pixels
     "rotate":     [0.0, 5.0, 10.0, 20.0], # rotate about image center, degrees
 }
-PHOTOMETRIC = {"brightness", "contrast", "blur", "noise", "distractors"}
-GEOMETRIC = {"shift", "rotate"}
 ALL_PERTURBATIONS = list(LEVELS)
+
+# Controls for the black strips that "shift" leaves on the left and top. Not part of the main sweep.
+#   shiftedge  same shift, but the strips repeat the image's edge pixels instead of being black
+#   border     same black strips, but the picture does not move
+CONTROLS = ["shiftedge", "border"]
+LEVELS.update({name: LEVELS["shift"] for name in CONTROLS})
+
+PHOTOMETRIC = {"brightness", "contrast", "blur", "noise", "distractors", "border"}
+GEOMETRIC = {"shift", "rotate", "shiftedge"}
 
 # Colors similar to VIMA-Bench objects, used for distractors.
 DISTRACTOR_COLORS = [
@@ -140,7 +147,7 @@ class Perturber:
     def transform_for(self, width: int, height: int) -> GeometricTransform | None:
         if not self.geometric:
             return None
-        if self.name == "shift":
+        if self.name in ("shift", "shiftedge"):
             return GeometricTransform(width, height, dx=self.value, dy=self.value / 2)
         return GeometricTransform(width, height, degrees=self.value)
 
@@ -164,6 +171,11 @@ class Perturber:
             rng = self._rng(rng_key + img_chw.tobytes()[:4096])
             noisy = img_chw.astype(np.float32) + rng.normal(0, self.value, img_chw.shape)
             return np.clip(noisy, 0, 255).astype(np.uint8)
+        if self.name == "border":
+            out = img_chw.copy()
+            out[:, :, :self.value] = 0
+            out[:, :self.value // 2, :] = 0
+            return out
         if self.name == "distractors":
             return self._add_distractors(img_chw, int(self.value), self._rng(rng_key), segm)
         return img_chw
@@ -208,6 +220,9 @@ class Perturber:
             tf = self.transform_for(w, h)
             # Areas that move into view from outside the original frame are black.
             new_rgb = tf.warp_image(rgb, fill=(0, 0, 0))
+            if self.name == "shiftedge":
+                dx, dy = self.value, self.value // 2
+                new_rgb = np.pad(rgb, ((0, 0), (dy, 0), (dx, 0)), mode="edge")[:, :h, :w]
             new_segm = tf.warp_segm(segm) if segm is not None else None
             return new_rgb, new_segm
         return self.photometric(rgb, rng_key, segm), segm

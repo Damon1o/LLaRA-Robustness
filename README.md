@@ -9,14 +9,10 @@ This is an independent student project. It runs the authors' released model, wit
 VIMA-Bench **simulator** (no real robot), on one 8 GB gaming GPU.
 
 **Short answer: moving the camera hurts it far more than making the picture look worse.** Shifting the image by
-just 4 pixels right and 2 down (of 256 x 128) cut success from 89% to 65%. Dimming it to 30% brightness made no measurable difference.
+8 pixels right and 4 down (of 256 x 128) cut success from 89% to 48%. Dimming it to 30% brightness made no
+measurable difference.
 
-| Normal camera: success | Picture shifted 8 px right, 4 px down, same scene: failure |
-|---|---|
-| ![clean](examples/clean__pick_in_order_then_restore__200000/annotated.png) | ![shift](examples/shift-s2__pick_in_order_then_restore__200000/annotated.png) |
-
-Red circle = where the model says to pick; cyan cross = where it says to place. The picture moved right, but the
-model gave exactly the same left-right positions for its first move (0.734 and 0.488) both times.
+<img src="results/analysis/overview.png" width="560" alt="Success at the strongest setting: shifted 45%, rotated 55%, blur 80%, noise 80%, dim light 89%, extra objects 91%, low contrast 92%, against 89% with a normal camera">
 
 ## Results
 
@@ -36,6 +32,8 @@ Bold = clearly below clean (exact McNemar test on matched scenes, p < 0.001).
 
 ![success rate vs severity](results/analysis/robustness.png)
 
+The plot also shows `hsd`, a second prompt mode, for shift and rotate only. It's explained below.
+
 - **Baseline check:** the authors' released results solve 59/65 of these same episodes, so 4-bit loading shows
   no clear loss here.
 - **Shift and rotate:** strong shift lost 29 scenes that clean solved and gained none. Mild rotation (lost 10,
@@ -44,13 +42,64 @@ Bold = clearly below clean (exact McNemar test on matched scenes, p < 0.001).
 - **Brightness, contrast and distractors** show no clear effect at these strengths.
 - With 65 episodes, the 95% interval around 89% is about 79% to 95%, so gaps of a few episodes are noise.
 
-**A possible reason.** The model's answers don't fully follow the picture when it moves. Under medium shift, its
-first pick was typically 6.5 px from where the clean run picked, but 10.5 px from where that spot had moved to. It
-may have partly learned where things usually are in the training camera's view. This is a hypothesis: the failures
-haven't been labeled by hand yet. Per-condition numbers are in
-[`results/analysis/paired.csv`](results/analysis/paired.csv).
+Scene-by-scene numbers are in [`results/analysis/paired.csv`](results/analysis/paired.csv).
 
-**Still to do:** the same sweep in `hsd` mode, failure labeling, and more episodes for blur and noise.
+### Is it the black border?
+
+Shifting the picture leaves black strips on two sides, so the strips could be the problem instead of the movement.
+Two controls separate them (successes out of 65, clean = 58):
+
+| Test | Mild | Medium | Strong |
+|---|---|---|---|
+| Shift, black strips | 42 | 31 | 29 |
+| Same shift, strips filled with the image's edge pixels | 48 | 34 | 29 |
+| Black strips only, picture not moved | not run | not run | 57 |
+
+The strips aren't the main cause: alone they changed almost nothing, and filling them in didn't bring success back.
+Mild shift did slightly better without them (48 against 42), but that gap could be chance (p = 0.11). Only shift was
+tested this way, not rotate.
+
+### How does it fail?
+
+I replayed every shift and rotate failure on a scene that clean solved, and labeled the first step that went wrong
+from the object positions in the simulator. The labels are automatic, not made by hand.
+
+| First thing that went wrong | Shift (75) | Rotate (57) |
+|---|---|---|
+| Missed the pick | 52 | 24 |
+| Right object, wrong place | 23 | 29 |
+| Wrong object | 0 | 3 |
+| Other | 0 | 1 |
+
+It nearly always goes for the right object and gets the **position** wrong. The picture moves right, and in 74 of the
+75 shift failures the first pick landed to the left of the clean run's pick. That's what you'd see if the answers
+don't fully follow the picture. The model may have partly learned where things usually are in the training camera's
+view, but that is still a hypothesis.
+
+"Wrong place" is approximate, because each step is compared with the same step of the clean run. As a control, the
+same rules found no fault in 40 of 41 successful clean runs. Labels are in
+[`results/analysis/failure_types.csv`](results/analysis/failure_types.csv).
+
+### Does it matter who reads the reference pictures?
+
+Instructions contain reference pictures. In `hso` the simulator describes them in text; in `hsd` the model reads them
+itself. Successes out of 65:
+
+| Mode | Clean | Shift 1 / 2 / 3 | Rotate 1 / 2 / 3 |
+|---|---|---|---|
+| `hso` | 58 | 42 / 31 / 29 | 51 / 38 / 36 |
+| `hsd` (with the fix below) | 57 | 44 / 28 / 28 | 50 / 38 / 39 |
+
+No condition differs clearly between the modes (all p > 0.4), although 65 scenes could miss a small gap. I expected
+`hsd` to drop more (H2 in the research plan), and these results don't support that.
+
+**A bug that affects `hsd`.** One line in LLaRA's `eval/vima_utils.py` is meant to strip `<scene>` tags, but it also
+deletes the last object from every scene description. It affects 25 of these 65 scenes. Without the fix, clean `hsd`
+scores 43/65 instead of 57/65. The one-line fix is in [`llara_scene_fix.patch`](llara_scene_fix.patch), and
+`setup_wsl.sh` applies it. `hso` isn't affected. In the `hsd` files here, those 25 scenes were run with the fix. The
+other 40 come from an earlier run, because they never reach that line.
+
+**Still to do:** the other five perturbations in `hsd`, and more episodes for blur and noise.
 
 ## What the data looks like
 
@@ -85,8 +134,8 @@ model read and wrote in every finished episode. The model comes from
 
 - Simulation only, one model, one benchmark level so far, five scenes per task.
 - 4-bit weights, while the paper used fp16.
-- Shift and rotate leave black borders, so the picture differs from training in more than position. Strong ones
-  can also push an object partly out of view.
+- Shift and rotate leave black borders. The controls above cover shift but not rotate. Strong ones can also push
+  an object partly out of view.
 - Distractors are flat colored shapes, not realistic objects.
 
 ## Run it
@@ -103,6 +152,10 @@ python run_sweep.py --model-path $M --only clean        # baseline, about 12 min
 python run_sweep.py --model-path $M                     # all 22 conditions, restartable
 python ~/LLaRA-Robustness/analyze.py --results ../results --out analysis
 python ~/LLaRA-Robustness/compare_to_clean.py --results ../results --out analysis/paired.csv
+
+# the hsd comparison and the black-border controls
+python run_sweep.py --model-path $M --prompt-modes hsd --perturbs shift,rotate
+python run_sweep.py --model-path $M --perturbs shiftedge,border
 ```
 
 The model peaks at about 7.9 GB of GPU memory in total, so close other GPU apps. Tests that need no GPU:
@@ -115,6 +168,9 @@ The model peaks at about 7.9 GB of GPU memory in total, so close other GPU apps.
 | `analyze.py` | Table and plots with 95% Wilson intervals |
 | `compare_to_clean.py` | Scene-by-scene comparison with the clean run, with exact tests |
 | `make_examples.py` | Rebuilds the images behind saved episodes |
+| `replay_failures.py`, `auto_label.py` | Replay failed episodes without the model, then label what went wrong |
+| `run_logged.py` | `eval_robust.py`, but also saves the model's raw answers |
+| `llara_scene_fix.patch` | One-line fix for LLaRA's `hsd` mode |
 | `pipeline_check.py` | The "perfect model" check |
 
 ## Credits
