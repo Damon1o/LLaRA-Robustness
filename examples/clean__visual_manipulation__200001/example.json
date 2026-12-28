@@ -1,0 +1,17 @@
+{
+  "condition": "clean",
+  "prompt_mode": "hso",
+  "perturbation": "none",
+  "severity": 0,
+  "task": "visual_manipulation",
+  "seed": 200001,
+  "instruction_template": "Put the {dragged_obj_1} into the {base_obj}.",
+  "model_input": [
+    "<image0>\n<task>Put the <p>rainbow letter A</p> at <b>(0.500, 0.594), {0.086, 0.180}</b> into the <p>yellow and blue stripe bowl</p> at <b>(0.457, 0.531), {0.195, 0.328}</b>.</task>\nPlease write down the actions required to perform the task shown below.\nEvery action you take must include two locations in the format of <b>(x, y)</b> and one clockwise rotation angle in the format of <r>[r]</r>. The first location is the image coordinate where you use a suction cup to pick up the object, and the second location is where you place the object.The image coordinate ranges from 0 to 1. The rotation angle indicates how many degrees you rotate the object clockwise, and it ranges from -359 to 359."
+  ],
+  "model_output": [
+    "Step 1: Pick up the <p>rainbow letter A</p> at <b>(0.723,  0.586)</b>, rotate <r>[-115]</r> degrees, and drop it at <b>(0.500, 0.508)</b>."
+  ],
+  "steps_used": 1,
+  "success": true
+}

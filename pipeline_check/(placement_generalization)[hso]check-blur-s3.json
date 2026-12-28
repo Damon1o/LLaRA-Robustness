@@ -1,0 +1,1185 @@
+{
+  "global": {
+    "filename": "check-blur-s3",
+    "model_path": "stand-in",
+    "output_path": "/home/claude/llara-robustness/pipeline_check",
+    "prompt_mode": "hso",
+    "prompt_id": -1,
+    "seed": 200000,
+    "num_env": 5,
+    "max_length": 8,
+    "partition": "placement_generalization",
+    "detector": "",
+    "detector_thre": 0.6,
+    "perturb": "blur",
+    "severity": 3
+  },
+  "placement_generalization/sweep_without_exceeding/200000": {
+    "tid": "placement_generalization/sweep_without_exceeding/200000",
+    "level": "placement_generalization",
+    "task": "sweep_without_exceeding",
+    "seed": 200000,
+    "prompt": "Sweep two {swept_obj} into {bounds} without exceeding {constraint}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.301, 0.711) (0.500, 0.617) 0",
+      "(0.332, 0.938) (0.500, 0.617) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/sweep_without_exceeding/200001": {
+    "tid": "placement_generalization/sweep_without_exceeding/200001",
+    "level": "placement_generalization",
+    "task": "sweep_without_exceeding",
+    "seed": 200001,
+    "prompt": "Sweep any {swept_obj} into {bounds} without exceeding {constraint}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.633, 0.812) (0.500, 0.609) 0"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/sweep_without_exceeding/200002": {
+    "tid": "placement_generalization/sweep_without_exceeding/200002",
+    "level": "placement_generalization",
+    "task": "sweep_without_exceeding",
+    "seed": 200002,
+    "prompt": "Sweep all {swept_obj} into {bounds} without exceeding {constraint}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.613, 0.914) (0.500, 0.594) 0",
+      "(0.629, 0.742) (0.500, 0.594) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/sweep_without_exceeding/200003": {
+    "tid": "placement_generalization/sweep_without_exceeding/200003",
+    "level": "placement_generalization",
+    "task": "sweep_without_exceeding",
+    "seed": 200003,
+    "prompt": "Sweep two {swept_obj} into {bounds} without exceeding {constraint}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.363, 0.797) (0.500, 0.586) 0",
+      "(0.316, 0.938) (0.500, 0.586) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/sweep_without_exceeding/200004": {
+    "tid": "placement_generalization/sweep_without_exceeding/200004",
+    "level": "placement_generalization",
+    "task": "sweep_without_exceeding",
+    "seed": 200004,
+    "prompt": "Sweep two {swept_obj} into {bounds} without exceeding {constraint}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.414, 0.797) (0.500, 0.570) 0",
+      "(0.316, 0.922) (0.500, 0.570) 0"
+    ],
+    "step": 2,
+    "success": false,
+    "failure": true
+  },
+  "placement_generalization/rotate/200000": {
+    "tid": "placement_generalization/rotate/200000",
+    "level": "placement_generalization",
+    "task": "rotate",
+    "seed": 200000,
+    "prompt": "Rotate the {dragged_obj} 90 degrees.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.812, 0.469) (0.824, 0.430) 90"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rotate/200001": {
+    "tid": "placement_generalization/rotate/200001",
+    "level": "placement_generalization",
+    "task": "rotate",
+    "seed": 200001,
+    "prompt": "Rotate the {dragged_obj} 90 degrees.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.500, 0.781) (0.535, 0.742) 90"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rotate/200002": {
+    "tid": "placement_generalization/rotate/200002",
+    "level": "placement_generalization",
+    "task": "rotate",
+    "seed": 200002,
+    "prompt": "Rotate the {dragged_obj} 90 degrees.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.855, 0.523) (0.840, 0.570) 90"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rotate/200003": {
+    "tid": "placement_generalization/rotate/200003",
+    "level": "placement_generalization",
+    "task": "rotate",
+    "seed": 200003,
+    "prompt": "Rotate the {dragged_obj} 120 degrees.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.809, 0.820) (0.816, 0.781) 120"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rotate/200004": {
+    "tid": "placement_generalization/rotate/200004",
+    "level": "placement_generalization",
+    "task": "rotate",
+    "seed": 200004,
+    "prompt": "Rotate the {dragged_obj} 120 degrees.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.352, 0.453) (0.344, 0.398) 120"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/scene_understanding/200000": {
+    "tid": "placement_generalization/scene_understanding/200000",
+    "level": "placement_generalization",
+    "task": "scene_understanding",
+    "seed": 200000,
+    "prompt": "Put the green paisley object in {scene} into the red and purple stripe object.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.559, 0.672) (0.789, 0.672) 118"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/scene_understanding/200001": {
+    "tid": "placement_generalization/scene_understanding/200001",
+    "level": "placement_generalization",
+    "task": "scene_understanding",
+    "seed": 200001,
+    "prompt": "Put the rainbow object in {scene} into the yellow and blue stripe object.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.734, 0.547) (0.555, 0.562) 59"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/scene_understanding/200002": {
+    "tid": "placement_generalization/scene_understanding/200002",
+    "level": "placement_generalization",
+    "task": "scene_understanding",
+    "seed": 200002,
+    "prompt": "Put the red and green polka dot object in {scene} into the red and purple stripe object.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.348, 0.734) (0.848, 0.500) 28"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/scene_understanding/200003": {
+    "tid": "placement_generalization/scene_understanding/200003",
+    "level": "placement_generalization",
+    "task": "scene_understanding",
+    "seed": 200003,
+    "prompt": "Put the green paisley object in {scene} into the green and purple polka dot object.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.250, 0.406) (0.840, 0.766) 151"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/scene_understanding/200004": {
+    "tid": "placement_generalization/scene_understanding/200004",
+    "level": "placement_generalization",
+    "task": "scene_understanding",
+    "seed": 200004,
+    "prompt": "Put the green swirl object in {scene} into the green and purple polka dot object.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.180, 0.633) (0.336, 0.531) 176"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/visual_manipulation/200000": {
+    "tid": "placement_generalization/visual_manipulation/200000",
+    "level": "placement_generalization",
+    "task": "visual_manipulation",
+    "seed": 200000,
+    "prompt": "Put the {dragged_obj_1} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.492, 0.586) (0.871, 0.633) 118"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/visual_manipulation/200001": {
+    "tid": "placement_generalization/visual_manipulation/200001",
+    "level": "placement_generalization",
+    "task": "visual_manipulation",
+    "seed": 200001,
+    "prompt": "Put the {dragged_obj_1} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.719, 0.523) (0.562, 0.539) 59"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/visual_manipulation/200002": {
+    "tid": "placement_generalization/visual_manipulation/200002",
+    "level": "placement_generalization",
+    "task": "visual_manipulation",
+    "seed": 200002,
+    "prompt": "Put the {dragged_obj_1} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.324, 0.734) (0.824, 0.484) 28"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/visual_manipulation/200003": {
+    "tid": "placement_generalization/visual_manipulation/200003",
+    "level": "placement_generalization",
+    "task": "visual_manipulation",
+    "seed": 200003,
+    "prompt": "Put the {dragged_obj_1} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.258, 0.406) (0.832, 0.773) 151"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/visual_manipulation/200004": {
+    "tid": "placement_generalization/visual_manipulation/200004",
+    "level": "placement_generalization",
+    "task": "visual_manipulation",
+    "seed": 200004,
+    "prompt": "Put the {dragged_obj_1} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.109, 0.547) (0.410, 0.609) 176",
+      "(0.156, 0.594) (0.359, 0.562) 179"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/twist/200000": {
+    "tid": "placement_generalization/twist/200000",
+    "level": "placement_generalization",
+    "task": "twist",
+    "seed": 200000,
+    "prompt": "\"Twist\" is defined as rotating object a specific angle. For examples: From {before_twist_1} to {after_twist_1}. From {before_twist_2} to {after_twist_2}. From {before_twist_3} to {after_twist_3}. Now twist all green and blue polka dot objects.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.805, 0.523) (0.828, 0.383) 150",
+      "(0.363, 0.586) (0.383, 0.469) 150"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/twist/200001": {
+    "tid": "placement_generalization/twist/200001",
+    "level": "placement_generalization",
+    "task": "twist",
+    "seed": 200001,
+    "prompt": "\"Twist\" is defined as rotating object a specific angle. For examples: From {before_twist_1} to {after_twist_1}. From {before_twist_2} to {after_twist_2}. From {before_twist_3} to {after_twist_3}. Now twist all polka dot objects.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.562, 0.734) (0.582, 0.797) 60"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/twist/200002": {
+    "tid": "placement_generalization/twist/200002",
+    "level": "placement_generalization",
+    "task": "twist",
+    "seed": 200002,
+    "prompt": "\"Twist\" is defined as rotating object a specific angle. For examples: From {before_twist_1} to {after_twist_1}. From {before_twist_2} to {after_twist_2}. From {before_twist_3} to {after_twist_3}. Now twist all green objects.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.828, 0.562) (0.809, 0.531) 90",
+      "(0.430, 0.469) (0.461, 0.508) 90"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/twist/200003": {
+    "tid": "placement_generalization/twist/200003",
+    "level": "placement_generalization",
+    "task": "twist",
+    "seed": 200003,
+    "prompt": "\"Twist\" is defined as rotating object a specific angle. For examples: From {before_twist_1} to {after_twist_1}. From {before_twist_2} to {after_twist_2}. From {before_twist_3} to {after_twist_3}. Now twist all green objects.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.797, 0.797) (0.848, 0.797) 150",
+      "(0.133, 0.430) (0.109, 0.398) 150"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/twist/200004": {
+    "tid": "placement_generalization/twist/200004",
+    "level": "placement_generalization",
+    "task": "twist",
+    "seed": 200004,
+    "prompt": "\"Twist\" is defined as rotating object a specific angle. For examples: From {before_twist_1} to {after_twist_1}. From {before_twist_2} to {after_twist_2}. From {before_twist_3} to {after_twist_3}. Now twist all rainbow objects.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.312, 0.516) (0.391, 0.477) 150",
+      "(0.766, 0.586) (0.797, 0.656) 150",
+      "(0.785, 0.648) (0.766, 0.617) 148"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_adj/200000": {
+    "tid": "placement_generalization/novel_adj/200000",
+    "level": "placement_generalization",
+    "task": "novel_adj",
+    "seed": 200000,
+    "prompt": "{demo_blicker_obj_1} is modier than {demo_less_blicker_obj_1}. {demo_blicker_obj_2} is modier than {demo_less_blicker_obj_2}. {demo_blicker_obj_3} is modier than {demo_less_blicker_obj_3}. Put the modier {dragged_obj} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.812, 0.555) (0.387, 0.680) -92"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_adj/200001": {
+    "tid": "placement_generalization/novel_adj/200001",
+    "level": "placement_generalization",
+    "task": "novel_adj",
+    "seed": 200001,
+    "prompt": "{demo_blicker_obj_1} is blicker than {demo_less_blicker_obj_1}. {demo_blicker_obj_2} is blicker than {demo_less_blicker_obj_2}. {demo_blicker_obj_3} is blicker than {demo_less_blicker_obj_3}. Put the less blicker {dragged_obj} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.770, 0.641) (0.230, 0.672) -146"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_adj/200002": {
+    "tid": "placement_generalization/novel_adj/200002",
+    "level": "placement_generalization",
+    "task": "novel_adj",
+    "seed": 200002,
+    "prompt": "{demo_blicker_obj_1} is modier than {demo_less_blicker_obj_1}. {demo_blicker_obj_2} is modier than {demo_less_blicker_obj_2}. {demo_blicker_obj_3} is modier than {demo_less_blicker_obj_3}. Put the modier {dragged_obj} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.559, 0.453) (0.695, 0.703) -64"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_adj/200003": {
+    "tid": "placement_generalization/novel_adj/200003",
+    "level": "placement_generalization",
+    "task": "novel_adj",
+    "seed": 200003,
+    "prompt": "{demo_blicker_obj_1} is kobar than {demo_less_blicker_obj_1}. {demo_blicker_obj_2} is kobar than {demo_less_blicker_obj_2}. {demo_blicker_obj_3} is kobar than {demo_less_blicker_obj_3}. Put the kobar {dragged_obj} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.109, 0.656) (0.723, 0.672) 94"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_adj/200004": {
+    "tid": "placement_generalization/novel_adj/200004",
+    "level": "placement_generalization",
+    "task": "novel_adj",
+    "seed": 200004,
+    "prompt": "{demo_blicker_obj_1} is kobar than {demo_less_blicker_obj_1}. {demo_blicker_obj_2} is kobar than {demo_less_blicker_obj_2}. {demo_blicker_obj_3} is kobar than {demo_less_blicker_obj_3}. Put the kobar {dragged_obj} into the {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.832, 0.672) (0.492, 0.641) -164"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_noun/200000": {
+    "tid": "placement_generalization/novel_noun/200000",
+    "level": "placement_generalization",
+    "task": "novel_noun",
+    "seed": 200000,
+    "prompt": "This is a dax {dragged_obj_1}. This is a blicket {base_obj}. Put a dax into a blicket.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.359, 0.578) (0.574, 0.438) -26"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_noun/200001": {
+    "tid": "placement_generalization/novel_noun/200001",
+    "level": "placement_generalization",
+    "task": "novel_noun",
+    "seed": 200001,
+    "prompt": "This is a dax {base_obj}. This is a zup {dragged_obj_1}. Put a zup into a dax.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.203, 0.617) (0.430, 0.594) 158"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_noun/200002": {
+    "tid": "placement_generalization/novel_noun/200002",
+    "level": "placement_generalization",
+    "task": "novel_noun",
+    "seed": 200002,
+    "prompt": "This is a wug {base_obj}. This is a dax {dragged_obj_1}. Put a dax into a wug.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.402, 0.805) (0.473, 0.539) 89"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_noun/200003": {
+    "tid": "placement_generalization/novel_noun/200003",
+    "level": "placement_generalization",
+    "task": "novel_noun",
+    "seed": 200003,
+    "prompt": "This is a zup {base_obj}. This is a wug {dragged_obj_1}. Put a wug into a zup.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.266, 0.422) (0.559, 0.484) 127"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/novel_noun/200004": {
+    "tid": "placement_generalization/novel_noun/200004",
+    "level": "placement_generalization",
+    "task": "novel_noun",
+    "seed": 200004,
+    "prompt": "This is a blicket {dragged_obj_1}. This is a dax {base_obj}. Put a blicket into a dax.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.492, 0.578) (0.227, 0.750) 48"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/follow_order/200000": {
+    "tid": "placement_generalization/follow_order/200000",
+    "level": "placement_generalization",
+    "task": "follow_order",
+    "seed": 200000,
+    "prompt": "Stack objects in this order {frame_0} {frame_1} {frame_2}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.711, 0.602) (0.223, 0.602) 0",
+      "(0.234, 0.586) (0.719, 0.586) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/follow_order/200001": {
+    "tid": "placement_generalization/follow_order/200001",
+    "level": "placement_generalization",
+    "task": "follow_order",
+    "seed": 200001,
+    "prompt": "Stack objects in this order {frame_0} {frame_1} {frame_2}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.527, 0.609) (0.773, 0.609) 0",
+      "(0.285, 0.648) (0.531, 0.648) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/follow_order/200002": {
+    "tid": "placement_generalization/follow_order/200002",
+    "level": "placement_generalization",
+    "task": "follow_order",
+    "seed": 200002,
+    "prompt": "Stack objects in this order {frame_0} {frame_1} {frame_2}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.531, 0.641) (0.777, 0.641) 0",
+      "(0.289, 0.617) (0.535, 0.617) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/follow_order/200003": {
+    "tid": "placement_generalization/follow_order/200003",
+    "level": "placement_generalization",
+    "task": "follow_order",
+    "seed": 200003,
+    "prompt": "Stack objects in this order {frame_0} {frame_1} {frame_2}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.234, 0.656) (0.480, 0.656) 0",
+      "(0.453, 0.602) (0.207, 0.602) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/follow_order/200004": {
+    "tid": "placement_generalization/follow_order/200004",
+    "level": "placement_generalization",
+    "task": "follow_order",
+    "seed": 200004,
+    "prompt": "Stack objects in this order {frame_0} {frame_1} {frame_2}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.758, 0.578) (0.512, 0.578) 0",
+      "(0.297, 0.648) (0.543, 0.648) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange/200000": {
+    "tid": "placement_generalization/rearrange/200000",
+    "level": "placement_generalization",
+    "task": "rearrange",
+    "seed": 200000,
+    "prompt": "Rearrange to this {scene}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.531, 0.789) (0.219, 0.617) -166",
+      "(0.848, 0.422) (0.625, 0.562) -92",
+      "(0.492, 0.570) (0.906, 0.641) 36"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange/200001": {
+    "tid": "placement_generalization/rearrange/200001",
+    "level": "placement_generalization",
+    "task": "rearrange",
+    "seed": 200001,
+    "prompt": "Rearrange to this {scene}.",
+    "lm_prompt_hist": [
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.320, 0.500) (0.527, 0.844) -141"
+    ],
+    "step": 1,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange/200002": {
+    "tid": "placement_generalization/rearrange/200002",
+    "level": "placement_generalization",
+    "task": "rearrange",
+    "seed": 200002,
+    "prompt": "Rearrange to this {scene}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.613, 0.578) (0.504, 0.438) -105",
+      "(0.309, 0.531) (0.555, 0.742) 128"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange/200003": {
+    "tid": "placement_generalization/rearrange/200003",
+    "level": "placement_generalization",
+    "task": "rearrange",
+    "seed": 200003,
+    "prompt": "Rearrange to this {scene}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.148, 0.438) (0.582, 0.594) -148",
+      "(0.707, 0.719) (0.199, 0.680) 17",
+      "(0.766, 0.453) (0.832, 0.773) 24"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange/200004": {
+    "tid": "placement_generalization/rearrange/200004",
+    "level": "placement_generalization",
+    "task": "rearrange",
+    "seed": 200004,
+    "prompt": "Rearrange to this {scene}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.508, 0.773) (0.359, 0.406) 65",
+      "(0.852, 0.750) (0.156, 0.734) -27",
+      "(0.570, 0.531) (0.820, 0.523) 99"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/manipulate_old_neighbor/200000": {
+    "tid": "placement_generalization/manipulate_old_neighbor/200000",
+    "level": "placement_generalization",
+    "task": "manipulate_old_neighbor",
+    "seed": 200000,
+    "prompt": "First put {dragged_obj} into {base_obj} then put the object that was previously at its west into the same {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.473, 0.656) (0.719, 0.656) 0",
+      "(0.207, 0.641) (0.695, 0.641) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/manipulate_old_neighbor/200001": {
+    "tid": "placement_generalization/manipulate_old_neighbor/200001",
+    "level": "placement_generalization",
+    "task": "manipulate_old_neighbor",
+    "seed": 200001,
+    "prompt": "First put {dragged_obj} into {base_obj} then put the object that was previously at its south into the same {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.281, 0.664) (0.773, 0.664) 0",
+      "(0.238, 0.836) (0.730, 0.664) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/manipulate_old_neighbor/200002": {
+    "tid": "placement_generalization/manipulate_old_neighbor/200002",
+    "level": "placement_generalization",
+    "task": "manipulate_old_neighbor",
+    "seed": 200002,
+    "prompt": "First put {dragged_obj} into {base_obj} then put the object that was previously at its west into the same {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.469, 0.648) (0.715, 0.648) 0",
+      "(0.289, 0.633) (0.777, 0.633) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/manipulate_old_neighbor/200003": {
+    "tid": "placement_generalization/manipulate_old_neighbor/200003",
+    "level": "placement_generalization",
+    "task": "manipulate_old_neighbor",
+    "seed": 200003,
+    "prompt": "First put {dragged_obj} into {base_obj} then put the object that was previously at its east into the same {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.262, 0.711) (0.750, 0.539) 0",
+      "(0.207, 0.773) (0.703, 0.594) 1",
+      "(0.457, 0.812) (0.703, 0.633) 0"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/manipulate_old_neighbor/200004": {
+    "tid": "placement_generalization/manipulate_old_neighbor/200004",
+    "level": "placement_generalization",
+    "task": "manipulate_old_neighbor",
+    "seed": 200004,
+    "prompt": "First put {dragged_obj} into {base_obj} then put the object that was previously at its east into the same {base_obj}.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.297, 0.727) (0.789, 0.555) 0",
+      "(0.492, 0.719) (0.734, 0.547) 0"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/pick_in_order_then_restore/200000": {
+    "tid": "placement_generalization/pick_in_order_then_restore/200000",
+    "level": "placement_generalization",
+    "task": "pick_in_order_then_restore",
+    "seed": 200000,
+    "prompt": "Put {dragged_obj} into {base_obj_1} then {base_obj_2}. Finally restore it into its original container.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.723, 0.828) (0.480, 0.477) 0",
+      "(0.531, 0.391) (0.281, 0.742) 0",
+      "(0.238, 0.766) (0.734, 0.758) 2"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/pick_in_order_then_restore/200001": {
+    "tid": "placement_generalization/pick_in_order_then_restore/200001",
+    "level": "placement_generalization",
+    "task": "pick_in_order_then_restore",
+    "seed": 200001,
+    "prompt": "Put {dragged_obj} into {base_obj_1} then {base_obj_2}. Finally restore it into its original container.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.500, 0.812) (0.254, 0.812) 0",
+      "(0.258, 0.781) (0.262, 0.430) 3",
+      "(0.266, 0.359) (0.508, 0.703) 0"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/pick_in_order_then_restore/200002": {
+    "tid": "placement_generalization/pick_in_order_then_restore/200002",
+    "level": "placement_generalization",
+    "task": "pick_in_order_then_restore",
+    "seed": 200002,
+    "prompt": "Put {dragged_obj} into {base_obj_1} then {base_obj_2}. Finally restore it into its original container.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.766, 0.406) (0.277, 0.750) 0",
+      "(0.293, 0.828) (0.539, 0.484) 0",
+      "(0.488, 0.422) (0.730, 0.422) 0"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/pick_in_order_then_restore/200003": {
+    "tid": "placement_generalization/pick_in_order_then_restore/200003",
+    "level": "placement_generalization",
+    "task": "pick_in_order_then_restore",
+    "seed": 200003,
+    "prompt": "Put {dragged_obj} into {base_obj_1} then {base_obj_2}. Finally restore it into its original container.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.227, 0.406) (0.719, 0.758) 0",
+      "(0.777, 0.734) (0.531, 0.383) 3",
+      "(0.480, 0.453) (0.234, 0.453) 0"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/pick_in_order_then_restore/200004": {
+    "tid": "placement_generalization/pick_in_order_then_restore/200004",
+    "level": "placement_generalization",
+    "task": "pick_in_order_then_restore",
+    "seed": 200004,
+    "prompt": "Put {dragged_obj} into {base_obj_1} then {base_obj_2}. Finally restore it into its original container.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.219, 0.789) (0.707, 0.789) 0",
+      "(0.742, 0.719) (0.742, 0.375) -1",
+      "(0.734, 0.812) (0.734, 0.453) -2",
+      "(0.734, 0.469) (0.242, 0.812) 0"
+    ],
+    "step": 4,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange_then_restore/200000": {
+    "tid": "placement_generalization/rearrange_then_restore/200000",
+    "level": "placement_generalization",
+    "task": "rearrange_then_restore",
+    "seed": 200000,
+    "prompt": "Rearrange objects to this setup {scene} and then restore.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.613, 0.781) (0.137, 0.602) -166",
+      "(0.820, 0.500) (0.676, 0.602) -92",
+      "(0.430, 0.672) (0.816, 0.672) 36",
+      "(0.195, 0.641) (0.543, 0.750) 166",
+      "(0.898, 0.648) (0.488, 0.578) -36",
+      "(0.676, 0.578) (0.836, 0.500) 92"
+    ],
+    "step": 6,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange_then_restore/200001": {
+    "tid": "placement_generalization/rearrange_then_restore/200001",
+    "level": "placement_generalization",
+    "task": "rearrange_then_restore",
+    "seed": 200001,
+    "prompt": "Rearrange objects to this setup {scene} and then restore.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.320, 0.500) (0.527, 0.844) -141",
+      "(0.508, 0.781) (0.355, 0.523) 141"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange_then_restore/200002": {
+    "tid": "placement_generalization/rearrange_then_restore/200002",
+    "level": "placement_generalization",
+    "task": "rearrange_then_restore",
+    "seed": 200002,
+    "prompt": "Rearrange objects to this setup {scene} and then restore.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.641, 0.508) (0.449, 0.422) -105",
+      "(0.324, 0.539) (0.543, 0.750) 128",
+      "(0.422, 0.359) (0.688, 0.477) 105",
+      "(0.594, 0.664) (0.242, 0.531) -128"
+    ],
+    "step": 4,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange_then_restore/200003": {
+    "tid": "placement_generalization/rearrange_then_restore/200003",
+    "level": "placement_generalization",
+    "task": "rearrange_then_restore",
+    "seed": 200003,
+    "prompt": "Rearrange objects to this setup {scene} and then restore.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.121, 0.383) (0.586, 0.656) -148",
+      "(0.707, 0.734) (0.199, 0.695) 17",
+      "(0.777, 0.477) (0.836, 0.805) 24",
+      "(0.555, 0.594) (0.164, 0.406) 148",
+      "(0.836, 0.773) (0.770, 0.445) -24",
+      "(0.223, 0.719) (0.734, 0.750) -17"
+    ],
+    "step": 6,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/rearrange_then_restore/200004": {
+    "tid": "placement_generalization/rearrange_then_restore/200004",
+    "level": "placement_generalization",
+    "task": "rearrange_then_restore",
+    "seed": 200004,
+    "prompt": "Rearrange objects to this setup {scene} and then restore.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.492, 0.797) (0.336, 0.406) 65",
+      "(0.879, 0.680) (0.160, 0.648) -27",
+      "(0.543, 0.453) (0.879, 0.500) 99",
+      "(0.168, 0.641) (0.887, 0.680) 27",
+      "(0.344, 0.383) (0.480, 0.773) -65",
+      "(0.793, 0.492) (0.551, 0.570) -99"
+    ],
+    "step": 6,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/same_shape/200000": {
+    "tid": "placement_generalization/same_shape/200000",
+    "level": "placement_generalization",
+    "task": "same_shape",
+    "seed": 200000,
+    "prompt": "Put all objects with the same profile as {base_obj} into it.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.859, 0.344) (0.695, 0.570) -45",
+      "(0.102, 0.867) (0.727, 0.594) -149"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/same_shape/200001": {
+    "tid": "placement_generalization/same_shape/200001",
+    "level": "placement_generalization",
+    "task": "same_shape",
+    "seed": 200001,
+    "prompt": "Put all objects with the same profile as {base_obj} into it.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.578, 0.906) (0.191, 0.516) 24",
+      "(0.664, 0.633) (0.215, 0.430) 11",
+      "(0.637, 0.695) (0.176, 0.469) 6"
+    ],
+    "step": 3,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/same_shape/200002": {
+    "tid": "placement_generalization/same_shape/200002",
+    "level": "placement_generalization",
+    "task": "same_shape",
+    "seed": 200002,
+    "prompt": "Put all objects with the same profile as {base_obj} into it.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.891, 0.570) (0.258, 0.711) 179",
+      "(0.535, 0.586) (0.230, 0.742) 97"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/same_shape/200003": {
+    "tid": "placement_generalization/same_shape/200003",
+    "level": "placement_generalization",
+    "task": "same_shape",
+    "seed": 200003,
+    "prompt": "Put all objects with the same profile as {base_obj} into it.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.398, 0.461) (0.738, 0.711) 130",
+      "(0.320, 0.500) (0.727, 0.609) -89"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  },
+  "placement_generalization/same_shape/200004": {
+    "tid": "placement_generalization/same_shape/200004",
+    "level": "placement_generalization",
+    "task": "same_shape",
+    "seed": 200004,
+    "prompt": "Put all objects with the same profile as {base_obj} into it.",
+    "lm_prompt_hist": [
+      "stand-in prompt",
+      "stand-in prompt"
+    ],
+    "lm_answer_hist": [
+      "(0.430, 0.883) (0.355, 0.492) -83",
+      "(0.785, 0.773) (0.359, 0.539) -83"
+    ],
+    "step": 2,
+    "success": true,
+    "failure": false
+  }
+}

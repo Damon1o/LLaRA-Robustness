@@ -1,0 +1,21 @@
+{
+  "condition": "clean",
+  "prompt_mode": "hso",
+  "perturbation": "none",
+  "severity": 0,
+  "task": "rearrange",
+  "seed": 200000,
+  "instruction_template": "Rearrange to this {scene}.",
+  "model_input": [
+    "<image0>\n<task>Rearrange to this <scene><p>green and blue polka dot heart</p> at <b>(0.172, 0.562), {0.090, 0.172}</b>.\n<p>yellow flower</p> at <b>(0.648, 0.570), {0.102, 0.188}</b>.\n<p>red and yellow polka dot letter T</p> at <b>(0.871, 0.617), {0.113, 0.188}</b>.</scene>.</task>\nDescribe the actions required to complete the task on this scene.\nEvery action you take must include two locations in the format of <b>(x, y)</b> and one clockwise rotation angle in the format of <r>[r]</r>. The first location is the image coordinate where you use a suction cup to pick up the object, and the second location is where you place the object.The image coordinate ranges from 0 to 1. The rotation angle indicates how many degrees you rotate the object clockwise, and it ranges from -359 to 359.",
+    "<image0>\n<task>Rearrange to this <scene><p>green and blue polka dot heart</p> at <b>(0.172, 0.562), {0.090, 0.172}</b>.\n<p>yellow flower</p> at <b>(0.648, 0.570), {0.102, 0.188}</b>.\n<p>red and yellow polka dot letter T</p> at <b>(0.871, 0.617), {0.113, 0.188}</b>.</scene>.</task>\nDescribe the actions required to complete the task on this scene.\nEvery action you take must include two locations in the format of <b>(x, y)</b> and one clockwise rotation angle in the format of <r>[r]</r>. The first location is the image coordinate where you use a suction cup to pick up the object, and the second location is where you place the object.The image coordinate ranges from 0 to 1. The rotation angle indicates how many degrees you rotate the object clockwise, and it ranges from -359 to 359.\nYou have finished: Step 1: Pick up the object at <b>(0.531, 0.797)</b>, rotate <r>[100]</r> degrees, and drop it at <b>(0.176, 0.555)</b>.",
+    "<image0>\n<task>Rearrange to this <scene><p>green and blue polka dot heart</p> at <b>(0.172, 0.562), {0.090, 0.172}</b>.\n<p>yellow flower</p> at <b>(0.648, 0.570), {0.102, 0.188}</b>.\n<p>red and yellow polka dot letter T</p> at <b>(0.871, 0.617), {0.113, 0.188}</b>.</scene>.</task>\nWhat do you need to do on this scene to accomplish the task?\nEvery action you take must include two locations in the format of <b>(x, y)</b> and one clockwise rotation angle in the format of <r>[r]</r>. The first location is the image coordinate where you use a suction cup to pick up the object, and the second location is where you place the object.The image coordinate ranges from 0 to 1. The rotation angle indicates how many degrees you rotate the object clockwise, and it ranges from -359 to 359.\nYou have finished: Step 1: Pick up the object at <b>(0.531, 0.797)</b>, rotate <r>[100]</r> degrees, and drop it at <b>(0.176, 0.555)</b>.\nStep 2: Pick up the object at <b>(0.816, 0.445)</b>, rotate <r>[-168]</r> degrees, and drop it at <b>(0.637, 0.609)</b>."
+  ],
+  "model_output": [
+    "Step 1: Pick up the <p>green and blue polka dot heart</p> at <b>(0.535,  0.797)</b>, rotate <r>[101]</r> degrees, and drop it at <b>(0.176, 0.555)</b>.\nStep 2: Pick up the <p>yellow flower</p> at <b>(0.820,  0.438)</b>, rotate <r>[-101]</r> degrees, and drop it at <b>(0.637, 0.602)</b>.\nStep 3: Pick up the <p>red and yellow polka dot letter T</p> at <b>(0.473,  0.594)</b>, rotate <r>[153]</r> degrees, and drop it at <b>(0.867, 0.648)</b>.",
+    "Step 2: Pick up the <p>yellow flower</p> at <b>(0.820,  0.453)</b>, rotate <r>[-168]</r> degrees, and drop it at <b>(0.637, 0.617)</b>.\nStep 3: Pick up the <p>red and yellow polka dot letter T</p> at <b>(0.449,  0.633)</b>, rotate <r>[108]</r> degrees, and drop it at <b>(0.859, 0.609)</b>.",
+    "Step 3: Pick up the <p>red and yellow polka dot letter T</p> at <b>(0.449,  0.633)</b>, rotate <r>[104]</r> degrees, and drop it at <b>(0.867, 0.609)</b>."
+  ],
+  "steps_used": 3,
+  "success": true
+}

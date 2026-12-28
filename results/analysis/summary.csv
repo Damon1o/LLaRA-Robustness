@@ -1,0 +1,12 @@
+mode,perturb,severity,level,successes,episodes,rate,ci_low,ci_high
+hso-4bit,blur,1,L1,59,65,0.908,0.813,0.957
+hso-4bit,blur,2,L1,59,65,0.908,0.813,0.957
+hso-4bit,blur,3,L1,52,65,0.800,0.687,0.879
+hso-4bit,brightness,1,L1,58,65,0.892,0.794,0.947
+hso-4bit,brightness,2,L1,57,65,0.877,0.775,0.936
+hso-4bit,brightness,3,L1,58,65,0.892,0.794,0.947
+hso-4bit,contrast,1,L1,56,65,0.862,0.757,0.925
+hso-4bit,contrast,2,L1,58,65,0.892,0.794,0.947
+hso-4bit,contrast,3,L1,60,65,0.923,0.832,0.967
+hso-4bit,noise,1,L1,60,65,0.923,0.832,0.967
+hso-4bit,none,0,L1,58,65,0.892,0.794,0.947

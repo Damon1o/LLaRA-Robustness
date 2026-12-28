@@ -1,0 +1,58 @@
+{
+  "none": {
+    "severity": 0,
+    "success": 64,
+    "episodes": 65,
+    "pick_on_object": "119/129",
+    "seconds": 136.8
+  },
+  "brightness": {
+    "severity": 3,
+    "success": 64,
+    "episodes": 65,
+    "pick_on_object": "119/129",
+    "seconds": 145.0
+  },
+  "contrast": {
+    "severity": 3,
+    "success": 64,
+    "episodes": 65,
+    "pick_on_object": "119/129",
+    "seconds": 136.4
+  },
+  "blur": {
+    "severity": 3,
+    "success": 64,
+    "episodes": 65,
+    "pick_on_object": "119/129",
+    "seconds": 128.9
+  },
+  "noise": {
+    "severity": 3,
+    "success": 64,
+    "episodes": 65,
+    "pick_on_object": "119/129",
+    "seconds": 130.8
+  },
+  "distractors": {
+    "severity": 3,
+    "success": 64,
+    "episodes": 65,
+    "pick_on_object": "119/129",
+    "seconds": 137.3
+  },
+  "shift": {
+    "severity": 3,
+    "success": 64,
+    "episodes": 65,
+    "pick_on_object": "117/130",
+    "seconds": 142.1
+  },
+  "rotate": {
+    "severity": 3,
+    "success": 63,
+    "episodes": 65,
+    "pick_on_object": "115/130",
+    "seconds": 132.5
+  }
+}
